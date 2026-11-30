@@ -821,3 +821,10 @@ python3 tools/build-en.py
 - 改為公開 HTTPS 後，不再有混合內容與私有網路存取問題。但網站目前的 canonical 是 `mootech-asia.github.io`，與 API 不同源：API 需回應 CORS（含 `Content-Type: application/json` 的預檢 OPTIONS），允許實際部署網域。端點是否已上線未確認。
 - 驗證：`node --check` 五份 script.js、英文頁產生、`git diff --check` 通過。未實際送信測試。
 - 分支：`claude/split-designs-v2`，已 commit，未推送，正式站未變更。
+
+### 2026-11-30：publish-design.py 新增寄信 API 網域與 Turnstile sitekey 參數
+
+- 依使用者要求，`tools/publish-design.py` 新增兩個必填參數：`--api-domain`（只填 `https://網域`，不含路徑）與 `--sitekey`。只改輸出資料夾：`script.js` 的 `SEND_EMAIL_URL` 網域換成 `--api-domain`（路徑 `/api/v1/send_email` 保留），中英文頁所有 `data-sitekey` 換成 `--sitekey`。`design-x` 本身仍是 `https://www.mootech.asia` 與測試金鑰 `1x00000000000000000000AA`。
+- 防呆：網站 HTTPS 而 API 為 HTTP 時中止；API 含路徑、sitekey 格式不符、找不到 SEND_EMAIL_URL 或 data-sitekey 時中止；第 5 步確認兩者都已替換。完成時提醒 CORS（不同源時）、Turnstile 允許主機名稱，使用 Cloudflare 測試金鑰時另外警告。README 用法同步更新。
+- 驗證：以 `d https://www.example.com/ --api-domain https://api.example.org --sitekey 0x4AAAAAAATestKey_123` 輸出到 scratchpad，script.js 與中英文頁替換正確、檢查通過；缺參數、HTTP API、API 含路徑、sitekey 含空白四種錯誤皆正確中止。`py_compile`、`git diff --check` 通過。
+- 分支：`claude/split-designs-v2`，已 commit，未推送，正式站未變更。
