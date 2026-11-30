@@ -146,7 +146,7 @@ Banner 下方五版皆放四個職缺卡片，桌機四欄、平板兩欄、手�
 
 | 槽位 | 正式素材 | 規格與使用範圍 |
 | --- | --- | --- |
-| 辦公室照片 | assets/images/mootech_website_IMG179_culture-office.png | 2282×1514；無損 PNG、原尺寸；A–E 共用。原檔為使用者 ZIP 內照片，像素已核對一致。 |
+| 辦公室照片 | assets/images/mootech_website_IMG179_culture-office.png | 2282×1514；無損 PNG 原尺寸，Figma 用這張；A–E 共用。網頁實際載入 IMG180–182 WebP（同一張照片等比縮小），畫面不變。 |
 | 聚餐照片 | assets/images/mootech_website_IMG177_culture-dining.jpg | 900×500；沿用目前正式照片；A–E 共用。 |
 | 知識分享照片 | assets/images/mootech_website_IMG178_culture-learning.jpg | 900×506；沿用目前正式照片；A–E 共用。 |
 | 日景高樓 Banner | assets/images/mootech_website_IMG175_d-city-banner.webp | 1799×400；A–D 共用；為都會景觀示意，不是實際辦公地址。 |

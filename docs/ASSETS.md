@@ -131,20 +131,6 @@
 | SRCIMG003 | 可編輯素材來源：source/images/mootech_website_SRCIMG003_photos-src_b_hero-datacenter.jpg（source） | [source/images/mootech_website_SRCIMG003_photos-src_b_hero-datacenter.jpg](../source/images/mootech_website_SRCIMG003_photos-src_b_hero-datacenter.jpg) | 1664×936；不透明 | 標準前綴編號 |
 | SRCIMG004 | 可編輯素材來源：source/images/mootech_website_SRCIMG004_photos-src_c_hero-datacenter.jpg（source） | [source/images/mootech_website_SRCIMG004_photos-src_c_hero-datacenter.jpg](../source/images/mootech_website_SRCIMG004_photos-src_c_hero-datacenter.jpg) | 1664×936；不透明 | 標準前綴編號 |
 | SRCIMG005 | E 版黑曜石盾影片原始首幀圖（source） | [source/videos/mootech_website_SRCIMG005_E版首屏_黑曜石盾_首格.jpg](../source/videos/mootech_website_SRCIMG005_E版首屏_黑曜石盾_首格.jpg) | 2000×1125；不透明 | 標準前綴編號 |
-| IMG119 | D 版品牌小綠人／vision（runtime） | [assets/images/mootech_website_IMG119_green-vision.gif](../assets/images/mootech_website_IMG119_green-vision.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG120 | D 版品牌小綠人／vision-still（runtime） | [assets/images/mootech_website_IMG120_green-vision-still.png](../assets/images/mootech_website_IMG120_green-vision-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG121 | D 版品牌小綠人／team（runtime） | [assets/images/mootech_website_IMG121_green-team.gif](../assets/images/mootech_website_IMG121_green-team.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG122 | D 版品牌小綠人／team-still（runtime） | [assets/images/mootech_website_IMG122_green-team-still.png](../assets/images/mootech_website_IMG122_green-team-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG123 | D 版品牌小綠人／ideas（runtime） | [assets/images/mootech_website_IMG123_green-ideas.gif](../assets/images/mootech_website_IMG123_green-ideas.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG124 | D 版品牌小綠人／ideas-still（runtime） | [assets/images/mootech_website_IMG124_green-ideas-still.png](../assets/images/mootech_website_IMG124_green-ideas-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG125 | D 版品牌小綠人／learning（runtime） | [assets/images/mootech_website_IMG125_green-learning.gif](../assets/images/mootech_website_IMG125_green-learning.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG126 | D 版品牌小綠人／learning-still（runtime） | [assets/images/mootech_website_IMG126_green-learning-still.png](../assets/images/mootech_website_IMG126_green-learning-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG127 | D 版品牌小綠人／workspace（runtime） | [assets/images/mootech_website_IMG127_green-workspace.gif](../assets/images/mootech_website_IMG127_green-workspace.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG128 | D 版品牌小綠人／workspace-still（runtime） | [assets/images/mootech_website_IMG128_green-workspace-still.png](../assets/images/mootech_website_IMG128_green-workspace-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG129 | D 版品牌小綠人／coffee（runtime） | [assets/images/mootech_website_IMG129_green-coffee.gif](../assets/images/mootech_website_IMG129_green-coffee.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG130 | D 版品牌小綠人／coffee-still（runtime） | [assets/images/mootech_website_IMG130_green-coffee-still.png](../assets/images/mootech_website_IMG130_green-coffee-still.png) | 360×360；透明背景 | 標準前綴編號 |
-| IMG131 | D 版品牌小綠人／fitness（runtime） | [assets/images/mootech_website_IMG131_green-fitness.gif](../assets/images/mootech_website_IMG131_green-fitness.gif) | 360×360；40 幀；2 秒；透明背景 | 標準前綴編號 |
-| IMG132 | D 版品牌小綠人／fitness-still（runtime） | [assets/images/mootech_website_IMG132_green-fitness-still.png](../assets/images/mootech_website_IMG132_green-fitness-still.png) | 360×360；透明背景 | 標準前綴編號 |
 | SRCIMG006 | 品牌小綠人七情境動作原稿（4×7 關鍵幀）（source） | [source/images/mootech_website_SRCIMG006_green-motion-sheet.png](../source/images/mootech_website_SRCIMG006_green-motion-sheet.png) | 985×1596；透明背景 | 標準前綴編號 |
 | SRCIMG007 | 使用者選定的無五官青藍／薄荷／黃綠漸層角色，單獨原稿（source） | [source/images/mootech_website_SRCIMG007_gradient-character.png](../source/images/mootech_website_SRCIMG007_gradient-character.png) | 1106×1422；透明背景 | 標準前綴編號 |
 | SRCIMG008 | 固定核准角色、無可見關節之獨立情境原稿：team（source） | [source/images/mootech_website_SRCIMG008_pose-team.png](../source/images/mootech_website_SRCIMG008_pose-team.png) | 1254×1254；保留 alpha | 標準前綴編號 |
@@ -243,7 +229,10 @@
 | IMG177 | A–E輪播照片JPG最高品質／dining（runtime） | [assets/images/mootech_website_IMG177_culture-dining.jpg](../assets/images/mootech_website_IMG177_culture-dining.jpg) | 900×500；不透明 | 標準前綴編號 |
 | IMG178 | A–E輪播照片JPG最高品質／learning（runtime） | [assets/images/mootech_website_IMG178_culture-learning.jpg](../assets/images/mootech_website_IMG178_culture-learning.jpg) | 900×506；不透明 | 標準前綴編號 |
 | SRCIMG057 | 使用者ZIP提供的正式辦公室原始PNG，2282×1514，原檔保留（source） | [source/images/mootech_website_SRCIMG057_culture-office.png](../source/images/mootech_website_SRCIMG057_culture-office.png) | 2282×1514；不透明 | 標準前綴編號 |
-| IMG179 | A–E辦公空間輪播正式照片，無損PNG、原尺寸、不調色不重繪（runtime） | [assets/images/mootech_website_IMG179_culture-office.png](../assets/images/mootech_website_IMG179_culture-office.png) | 2282×1514；不透明 | 標準前綴編號 |
+| IMG179 | 辦公空間正式照片原尺寸無損PNG，供設計下載與重新輸出；網頁改載 IMG180–182 WebP（runtime） | [assets/images/mootech_website_IMG179_culture-office.png](../assets/images/mootech_website_IMG179_culture-office.png) | 2282×1514；不透明 | 標準前綴編號 |
+| IMG180 | A–E辦公空間輪播照片網頁版 800w（由 SRCIMG057 等比縮放，WebP q88，保留 ICC，不調色）（runtime） | [assets/images/mootech_website_IMG180_culture-office-800.webp](../assets/images/mootech_website_IMG180_culture-office-800.webp) | 800×531；不透明 | 標準前綴編號 |
+| IMG181 | A–E辦公空間輪播照片網頁版 1280w（由 SRCIMG057 等比縮放，WebP q88，保留 ICC，不調色）（runtime） | [assets/images/mootech_website_IMG181_culture-office-1280.webp](../assets/images/mootech_website_IMG181_culture-office-1280.webp) | 1280×849；不透明 | 標準前綴編號 |
+| IMG182 | A–E辦公空間輪播照片網頁版 1800w（由 SRCIMG057 等比縮放，WebP q88，保留 ICC，不調色）（runtime） | [assets/images/mootech_website_IMG182_culture-office-1800.webp](../assets/images/mootech_website_IMG182_culture-office-1800.webp) | 1800×1194；不透明 | 標準前綴編號 |
 
 ## 背景音樂
 

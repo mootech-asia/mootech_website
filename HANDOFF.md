@@ -447,3 +447,11 @@ python3 tools/build-en.py
 - 新增 `docs/FIGMA_SYNC_2026-11-30_codex.md`：以 Codex 11/25 規格為底，依 `bb43e2c` 實測修正兩處（D 首屏眉標保留、E 本來就沒有 LinkedIn），並標出不要做的中途版本與未上線的 split-designs-v2 分支。
 - 核對發現（未修，等使用者決定）：辦公室照 IMG179 為 4.1 MB PNG，桌機顯示 595×334 且沒有 srcset，A–E 共用；IMG119–132 小綠人 GIF／PNG 共 7.4 MB 已無頁面引用，但仍登錄在 manifest 並一起部署。
 - 只推到工作分支 `claude/inspiring-thompson-6byngk`，沒有動預設分支與部署。
+
+### 2026-11-30／Claude：辦公室照網頁版與清除未使用小綠人素材
+
+- 使用者同意後執行。辦公室照新增 IMG180／181／182（800／1280／1800w WebP q88，由 SRCIMG057 等比縮放、保留 ICC、不調色），A–E 五處 `<img>` 改 srcset＋sizes；IMG179 無損 PNG 保留但網頁不再載入，供設計下載。與原圖同尺寸比對 PSNR 41 dB，目視無差。
+- 移除無引用的 IMG119–132（小綠人 GIF／靜態 PNG，共 14 檔 7.4 MB）與其 manifest 條目；原稿 SRCIMG006／007、`tools/build-green-gifs.py`、`docs/art-green-motion.md` 保留作歷史，重跑工具會產生未登錄檔、check 會攔下。
+- 驗證：`python3 tools/assets.py check` PASS 231 項；`tools/build-en.py` 通過；Chromium A–E × 中英 × 1440／390 共 20 組，辦公室照都載入 IMG180（55 KB，原 4.1 MB）、完整顯示、無 pageerror、無 green-* 請求；目視 A／E 桌機與手機願景區截圖。
+- 發布狀態：只在工作分支 `claude/inspiring-thompson-6byngk`；推部署分支 `claude/inspiring-hypatia-rpjq0j` 需使用者另外授權或合併，正式站尚未更新。
+- 未處理：IMG176 舊辦公室 JPG 亦無引用（未經要求未刪）。
