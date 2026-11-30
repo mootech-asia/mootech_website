@@ -526,7 +526,7 @@
   }
 
   /* 聯絡表單送出：JSON POST 到寄信 API；長度上限與欄位 maxlength 一致 */
-  var SEND_EMAIL_URL = "http://192.168.200.45:8888/api/v1/send_email";
+  var SEND_EMAIL_URL = "https://www.mootech.asia/api/v1/send_email";
   var FIELD_LIMITS = { company: [200, "公司名稱", "Company name"], name: [100, "聯絡人", "Contact person"], phone: [30, "聯絡電話", "Phone"], message: [5000, "需求描述", "Message"] };
   var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   function formData(f) {

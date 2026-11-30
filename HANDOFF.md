@@ -814,3 +814,10 @@ python3 tools/build-en.py
 - 依使用者要求，A–E 關於我們英文「international private leased circuits (IPLC)」改為「international private leased circuits」（EN 字典值，中文未改）。根目錄 `index.html` 與 `design-a`～`design-e/script.js` 同步。
 - 驗證：英文頁產生、`git diff --check` 通過。
 - 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：寄信 API 改為 https://www.mootech.asia
+
+- 依使用者要求，`SEND_EMAIL_URL` 先由 `http://192.168.200.45:8888` 改為 `http://192.168.200.52:8888`，再改為 `https://www.mootech.asia`；現值 `https://www.mootech.asia/api/v1/send_email`（路徑不變）。根目錄 `index.html` 與 `design-a`～`design-e/script.js` 同步，README 的目前設定說明一併更新；上方 2026-11-27 紀錄保留舊位址作為歷史。
+- 改為公開 HTTPS 後，不再有混合內容與私有網路存取問題。但網站目前的 canonical 是 `mootech-asia.github.io`，與 API 不同源：API 需回應 CORS（含 `Content-Type: application/json` 的預檢 OPTIONS），允許實際部署網域。端點是否已上線未確認。
+- 驗證：`node --check` 五份 script.js、英文頁產生、`git diff --check` 通過。未實際送信測試。
+- 分支：`claude/split-designs-v2`，已 commit，未推送，正式站未變更。
