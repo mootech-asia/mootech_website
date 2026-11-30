@@ -812,6 +812,7 @@ html[lang="en"] .ve-head2 h2 { font-weight: 600; letter-spacing: -.03em; line-he
 .sp-group dl div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 4px 14px; }
 .sp-group dt { font-weight: 700; font-size: 14.5px; }
 .sp-group dd { margin: 0; color: var(--sp-muted); font-size: 14.5px; line-height: 1.6; }
+.sp-group .service-note { margin: 0; color: #e5484d; font-size: 12px; line-height: 1.6; }
 .sp-d { --sp-bg: var(--d-bg); --sp-card: var(--d-glass); --sp-ink: var(--d-ink); --sp-muted: var(--d-muted); --sp-line: var(--d-line); --sp-accent: var(--d-g1); --sp-font: var(--inter); --sp-label: var(--inter); --sp-r: 20px; }
 .sp-d .sp-line h3 { background: linear-gradient(90deg, var(--d-g1), var(--d-g2)); -webkit-background-clip: text; background-clip: text; color: transparent; justify-self: start; }
 @media (max-width: 900px) { .sp .wrap { padding-block: 60px; } .sp-lines, .sp-groups { grid-template-columns: minmax(0, 1fr); } }
@@ -1102,6 +1103,7 @@ form[data-form] input { min-height: 48px; }
 .service-full-group h3 { font-size: 22px; }
 .service-full-group dl { margin: 0; }
 .service-full-group dd { margin: 4px 0 16px; color: var(--e-muted); }
+.service-full-group .service-note { margin: 0; color: #e5484d; font-size: 12px; line-height: 1.6; }
 @media (min-width:701px) and (max-width:1100px) { .v .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width:700px) { .v .service-grid,.service-full-grid { grid-template-columns: 1fr; } .v .service-card-art,.v .service-card-art > .ill { height: 170px; flex-basis: 170px; } }
 

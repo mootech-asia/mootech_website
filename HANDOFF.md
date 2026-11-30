@@ -757,3 +757,60 @@ python3 tools/build-en.py
 - 送出中按鈕已有 `disabled`（與 `_sending` 防重送），但五版原本沒有停用外觀。新增共用樣式：`form[data-form] [type="submit"]:disabled` 半透明（opacity .5）與 `cursor: not-allowed`；停用時取消 hover 效果（D 的上浮／陰影／箭頭旋轉、B 的光暈，A／C／E 的 hover 底色改回原色）。根目錄與五份 `style.css` 同步。
 - 驗證：英文頁產生、`git diff --check` 通過。本機測試頁將五版按鈕設為停用後截圖，A–E 皆呈現淡化。hover 取消效果未實測（headless 無法模擬滑鼠懸停）。
 - 分支：`claude/split-designs-v2`，已 commit，未推送，正式站未變更。
+
+### 2026-11-30：規格區標題改為「國際線路」
+
+- 依使用者要求，A–D 規格區（SPECIFICATIONS）標題「服務細項與線路類型」改為「國際線路」，並移除下方說明「完整服務內容與線路規格。」。英文對應「Service details and line types」改為「International Lines」、移除「Full service details and connectivity specifications.」。E 版沒有此區。
+- 英文沿用 EN 字典既有的 `"國際線路": "International Lines"`；舊的兩筆字典項目已刪除。根目錄 `index.html`（A–D 四處＋字典）與 `design-a`～`design-d/index.html`、`design-a`～`design-e/script.js` 直接修改，未重跑 split-designs。樣式檔中的區塊註解仍寫舊名稱，未改。
+- 驗證：網站檔案已無舊中英文字串；`python3 tools/build-en.py` 產生英文頁、`git diff --check` 通過。瀏覽器實測被權限擋下，未做截圖或執行時翻譯確認（翻譯機制為文字節點整段比對字典，靜態核對應顯示 International Lines）。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：IP Transit 移除中國電信合作與「中國與」
+
+- 依使用者要求，A–D 規格區 IP Transit 項目移除「與中國頂尖電信供應商合作」，「中國與東南亞區域專有的優化線路」改為「東南亞區域專有的優化線路」。E 版「IP Transit 全球線路」說明同步改為「涵蓋全球、支援 IPv4 與 IPv6，並提供東南亞區域專有的優化線路。」
+- 英文：刪除「Partnerships with leading Chinese carriers」字典項目；新增「Optimised routes for Southeast Asia」；E 說明改為「Global coverage with IPv4 and IPv6, and dedicated optimised routes for Southeast Asia.」。根目錄 `index.html` 與 `design-a`～`design-e` 的 `index.html`／`script.js` 同步直接修改。
+- 其餘提到中國的地方已在下一則一併移除。
+- 驗證：英文頁產生、`git diff --check` 通過；未做瀏覽器實測。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：全站移除其餘提到中國的文案
+
+- 依使用者要求，網站其餘提到中國的地方全部移除，中英文同步（根目錄 `index.html` 與 `design-a`～`design-e` 的 `index.html`／`script.js` 直接修改）：
+  - A–D「全球線路」卡、B 解決方案頁籤：刪除「（並）與中國頂尖電信供應商合作」／「leading Chinese carrier(s)」。
+  - 對等互聯、CDN、網路連線說明、E 全球據點：「中國與／及／、東南亞」改為「東南亞」，英文「China and Southeast Asia／SE Asia」改為「Southeast Asia／SE Asia」。
+  - E 概況「CN · SEA」改為「SEA」，說明改為「東南亞優化線路」。
+  - 客服服務說明改為「並提供東南亞優化線路」；客服詢問地區的選項移除「中國／China」，剩台灣、新加坡・東南亞、跨國多地。
+- `docs/FIGMA_SYNC_2026-11-25.md` 是過去的同步紀錄，保留原文。
+- 驗證：網站檔案與生成的英文頁（en、d、design-x/en）已無「中國／China／Chinese／CN ·」；六份 EN 字典無衝突重複鍵；`node --check` 五份 script.js 與根目錄 inline script 通過；英文頁產生、`git diff --check` 通過。未做瀏覽器實測。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：直播串流加上執照與版權說明
+
+- 依使用者要求，A–E「直播串流」細項「不間斷與容錯」下方新增 `<p class="service-note">`：「* MOOTECH 僅提供串流技術；客戶須自行取得所在地區的合法執照與轉播版權，並遵守當地法規。」英文經 EN 字典翻成「* Mootech provides only streaming technology. Customers are responsible for obtaining all licenses and broadcast rights required in their jurisdiction and for complying with local laws and regulations.」（使用者原文 `technology.Customers` 少一個空格，已補上；英文依原文寫 Mootech）。
+- A–D 在規格區 `.sp-group`，E 在服務完整內容 `.service-full-group`。樣式：12px、行高 1.6、紅色 #e5484d（使用者要求縮小並改紅色），無外距。根目錄 `index.html` 與 `design-a`～`design-e` 的 `index.html`／`style.css`／`script.js` 同步。
+- 驗證：英文頁產生、`git diff --check`、`node --check` 通過；headless Chrome 執行 design-a、design-e 英文頁，DOM 中說明已顯示英文。未截圖目視版面。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：招募福利英文文案調整
+
+- 依使用者要求，A–E 招募福利卡的英文（`data-en` 屬性）：「Better-than-statutory leave」→「Annual Leave」、「Upgrading & Training」→「Learning and Development」、「Flexibility & team life」→「Flexibility & Culture」、「Flexible hours, regular meals and tea breaks, team events and local / overseas trips.」→「Enjoy flexible working hours, team meals and tea breaks, company events, and local or overseas retreats.」。中文未改。根目錄 `index.html` 與 `design-a`～`design-e/index.html` 同步。
+- 驗證：舊字串已無殘留；英文頁產生、`git diff --check` 通過。未做瀏覽器實測。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：進修補助英文說明縮短
+
+- 依使用者要求，A–E 招募「Learning and Development」卡英文說明改為「The company invests in you — learn and grow.」（刪除 with no financial burden）。中文未改。根目錄 `index.html` 與 `design-a`～`design-e/index.html` 同步。
+- 驗證：英文頁產生、`git diff --check` 通過。未做瀏覽器實測。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：關於我們移除交換中心代號
+
+- 依使用者要求，A–E 關於我們段落「香港（HKIX）、馬來西亞（MYIX）、新加坡（SGIX）與日本（JPIX）」改為「香港、馬來西亞、新加坡與日本」；英文「Hong Kong (HKIX), Malaysia (MYIX), Singapore (SGIX), and Japan (JPIX).」改為「Hong Kong, Malaysia, Singapore, and Japan.」，EN 字典鍵同步更新。其他區塊（對等互聯說明、E 據點等）的 HKIX／MYIX／SGIX／JPIX 未改。
+- 驗證：英文頁產生、`git diff --check` 通過；headless Chrome 確認 design-a、design-e 英文頁顯示新英文句。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
+
+### 2026-11-30：關於我們英文移除「(IPLC)」
+
+- 依使用者要求，A–E 關於我們英文「international private leased circuits (IPLC)」改為「international private leased circuits」（EN 字典值，中文未改）。根目錄 `index.html` 與 `design-a`～`design-e/script.js` 同步。
+- 驗證：英文頁產生、`git diff --check` 通過。
+- 分支：`claude/split-designs-v2`，已 commit（2026-11-30 文案調整一併提交），未推送，正式站未變更。
