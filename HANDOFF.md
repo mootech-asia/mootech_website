@@ -836,3 +836,8 @@ python3 tools/build-en.py
   - 聯絡表單：寄信 API 只允許同源（CORS 預檢自 github.io 回 400、無 allow-origin），頁面與 API 不同源時改開 mailto 並帶入表單內容；同源（正式站）仍走 API＋Turnstile。
 - 驗證：本機 Chromium 根目錄、en、#design-a、design-b、design-d（390）、design-d/en（390）語系正確、頁面顯示、表單走 mailto 且無 API 呼叫；唯一 404 為預期的 /cdn-cgi/trace。D 版中英各區塊與正式站逐段比對一致（僅聯絡區的上述兩項發布差異）。`tools/assets.py check` 通過。
 - 未驗證：mailto 實際開啟郵件程式（無頭瀏覽器無法驗證）；A～C、E 版內容未與正式站比對（正式站只發布 D）；正式站本身未變更。
+
+### 2026-12-01／Claude：D 版主視覺徽章年份 2016 → 2012
+- 依使用者指示，D 版 hero 徽章「SINCE 2016 · SINGAPORE · TAIWAN」改為「SINCE 2012 …」：根目錄 index.html（#vd-top）、design-d/index.html；d/ 與英文頁由工具重新產生。A 版 eyebrow、E 版「SINCE 2016 · IPLC…」及 meta 描述「成立於 2016 年」未改（未被要求）。
+- 正式站 www.mootech.asia 無法由此環境上傳：以 `tools/publish-design.py d https://www.mootech.asia/ --api-domain https://www.mootech.asia --sitekey <正式 sitekey>` 產生發布檔，交付使用者只含 index.html、en/index.html（語言偵測 404 相容段還原成正式站原樣，script.js 不上傳）；與線上檔逐行比對僅差徽章年份（另有 Cloudflare 邊緣插入的 email 混淆，屬線上自動處理）。
+- 發布狀態：只推工作分支 claude/relaxed-franklin-5lt8e5；GitHub 網站部署分支與正式站皆未更新。
