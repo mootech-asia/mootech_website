@@ -43,8 +43,11 @@
       function done(l) { clearTimeout(timer); resolve(l); }
       if (!window.fetch || !/^https?:$/.test(location.protocol)) return done("en");
       fetch("/cdn-cgi/trace", { cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then(function (t) { var m = t.match(/^loc=([A-Z]{2})\s*$/m); done(m && m[1] === "TW" ? "zh" : "en"); }, function () { done("en"); });
+        .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) {
+          if (t === null) return done(root.lang === "en" ? "en" : "zh"); // 非 Cloudflare 主機（如 github.io）沒有 trace：沿用頁面本身語系
+          var m = t.match(/^loc=([A-Z]{2})\s*$/m); done(m && m[1] === "TW" ? "zh" : "en");
+        }, function () { done("en"); });
     });
   })();
 </script>

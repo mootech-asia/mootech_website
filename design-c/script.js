@@ -529,6 +529,19 @@
   var SEND_EMAIL_URL = "https://www.mootech.asia/api/v1/send_email";
   var FIELD_LIMITS = { company: [200, "公司名稱", "Company name"], name: [100, "聯絡人", "Contact person"], phone: [30, "聯絡電話", "Phone"], message: [5000, "需求描述", "Message"] };
   var EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  /* 寄信 API 只允許同源（CORS）；在其他主機（如 github.io 預覽站）改開郵件程式並帶入表單內容 */
+  var API_SAME_ORIGIN = (function () { try { return new URL(SEND_EMAIL_URL).origin === location.origin; } catch (e) { return false; } })();
+  function mailtoFallback(f, note) {
+    var d = formData(f), problem = formProblem(d), en = lang === "en";
+    if (problem) { note.textContent = problem; return; }
+    var rows = en
+      ? [["Company", d.company], ["Contact person", d.name], ["Email", d.email], ["Phone", d.phone], ["Message", d.message]]
+      : [["公司名稱", d.company], ["聯絡人", d.name], ["電子郵件", d.email], ["聯絡電話", d.phone], ["需求描述", d.message]];
+    var body = rows.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + (en ? ": " : "：") + r[1]; }).join("\n");
+    var subject = (en ? "MOOTECH inquiry - " : "MOOTECH 諮詢 - ") + (d.company || d.name);
+    location.href = "mailto:contact@mootech.asia?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    note.textContent = en ? "Your email app has been opened with this message. Please send it from there." : "已開啟郵件程式並帶入內容，請在郵件程式中送出。";
+  }
   function formData(f) {
     var val = function (n) { var el = f.elements[n]; return el ? el.value.trim() : ""; };
     return { company: val("company"), name: val("name"), email: val("email"), phone: val("phone"), message: val("message") };
@@ -549,6 +562,7 @@
       e.preventDefault();
       if (f._sending) return;
       var note = f.querySelector(".form-note"), ts = f.querySelector(".cf-turnstile");
+      if (!API_SAME_ORIGIN) { mailtoFallback(f, note); return; }
       var id = ts && ts.getAttribute("data-widget-id");
       if (ts) {
         if (!window.turnstile || !id) {

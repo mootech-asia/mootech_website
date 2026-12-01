@@ -828,3 +828,11 @@ python3 tools/build-en.py
 - 防呆：網站 HTTPS 而 API 為 HTTP 時中止；API 含路徑、sitekey 格式不符、找不到 SEND_EMAIL_URL 或 data-sitekey 時中止；第 5 步確認兩者都已替換。完成時提醒 CORS（不同源時）、Turnstile 允許主機名稱，使用 Cloudflare 測試金鑰時另外警告。README 用法同步更新。
 - 驗證：以 `d https://www.example.com/ --api-domain https://api.example.org --sitekey 0x4AAAAAAATestKey_123` 輸出到 scratchpad，script.js 與中英文頁替換正確、檢查通過；缺參數、HTTP API、API 含路徑、sitekey 含空白四種錯誤皆正確中止。`py_compile`、`git diff --check` 通過。
 - 分支：`claude/split-designs-v2`，已 commit，未推送，正式站未變更。
+
+### 2026-12-01／Claude：GitHub 網站同步正式環境（www.mootech.asia）
+- 任務與狀態：已完成。查證正式站 HTML／style.css／script.js 即 `claude/split-designs-v2` 的 design-d 發布結果（僅差發布時的 Turnstile 正式金鑰與 Cloudflare email 混淆），使用者選擇把 GitHub 網站部署分支 `claude/inspiring-hypatia-rpjq0j` 整批前進到該分支（20 個 commit：文案／標語／願景版面／加入我們／LinkedIn／語言切換與地區偵測／A～E 獨立資料夾／表單寄信 API＋Turnstile）。
+- github.io 相容修正（根目錄頁與 design-a～e 的 index.html、script.js 同步套用，未重拆資料夾，以免帶入根目錄較新的未發布樣式）：
+  - 語言偵測：`/cdn-cgi/trace` 回 404（非 Cloudflare 主機）時沿用頁面本身語系，不再落回英文；正式站 trace 正常時行為不變。
+  - 聯絡表單：寄信 API 只允許同源（CORS 預檢自 github.io 回 400、無 allow-origin），頁面與 API 不同源時改開 mailto 並帶入表單內容；同源（正式站）仍走 API＋Turnstile。
+- 驗證：本機 Chromium 根目錄、en、#design-a、design-b、design-d（390）、design-d/en（390）語系正確、頁面顯示、表單走 mailto 且無 API 呼叫；唯一 404 為預期的 /cdn-cgi/trace。D 版中英各區塊與正式站逐段比對一致（僅聯絡區的上述兩項發布差異）。`tools/assets.py check` 通過。
+- 未驗證：mailto 實際開啟郵件程式（無頭瀏覽器無法驗證）；A～C、E 版內容未與正式站比對（正式站只發布 D）；正式站本身未變更。
