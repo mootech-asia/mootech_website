@@ -840,4 +840,4 @@ python3 tools/build-en.py
 ### 2026-12-01／Claude：D 版主視覺徽章年份 2016 → 2012
 - 依使用者指示，D 版 hero 徽章「SINCE 2016 · SINGAPORE · TAIWAN」改為「SINCE 2012 …」：根目錄 index.html（#vd-top）、design-d/index.html；d/ 與英文頁由工具重新產生。A 版 eyebrow、E 版「SINCE 2016 · IPLC…」及 meta 描述「成立於 2016 年」未改（未被要求）。
 - 正式站 www.mootech.asia 無法由此環境上傳：以 `tools/publish-design.py d https://www.mootech.asia/ --api-domain https://www.mootech.asia --sitekey <正式 sitekey>` 產生發布檔，交付使用者只含 index.html、en/index.html（語言偵測 404 相容段還原成正式站原樣，script.js 不上傳）；與線上檔逐行比對僅差徽章年份（另有 Cloudflare 邊緣插入的 email 混淆，屬線上自動處理）。
-- 發布狀態：只推工作分支 claude/relaxed-franklin-5lt8e5；GitHub 網站部署分支與正式站皆未更新。
+- 發布狀態：依使用者指示只更新 GitHub 網站（不動 www.mootech.asia）；dad7014 已推部署分支 claude/inspiring-hypatia-rpjq0j，Deploy to GitHub Pages run 46624379021 success。
