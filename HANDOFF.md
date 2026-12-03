@@ -841,3 +841,8 @@ python3 tools/build-en.py
 - 依使用者指示，D 版 hero 徽章「SINCE 2016 · SINGAPORE · TAIWAN」改為「SINCE 2012 …」：根目錄 index.html（#vd-top）、design-d/index.html；d/ 與英文頁由工具重新產生。A 版 eyebrow、E 版「SINCE 2016 · IPLC…」及 meta 描述「成立於 2016 年」未改（未被要求）。
 - 正式站 www.mootech.asia 無法由此環境上傳：以 `tools/publish-design.py d https://www.mootech.asia/ --api-domain https://www.mootech.asia --sitekey <正式 sitekey>` 產生發布檔，交付使用者只含 index.html、en/index.html（語言偵測 404 相容段還原成正式站原樣，script.js 不上傳）；與線上檔逐行比對僅差徽章年份（另有 Cloudflare 邊緣插入的 email 混淆，屬線上自動處理）。
 - 發布狀態：依使用者指示只更新 GitHub 網站（不動 www.mootech.asia）；dad7014 已推部署分支 claude/inspiring-hypatia-rpjq0j，Deploy to GitHub Pages run 46624379021 success。
+
+### 2026-12-03／Claude：GitHub 網站 D 版同步正式站（標題依語系）
+- 依使用者「標題依語系調整、照正式站／同步正式版本」：正式站 www.mootech.asia 已改中文大標「全方位 IT 解決方案，佈局先機」、中文 title／og:title、徽章「創立於2012 · 新加坡 · 台灣」，並清除 D 用不到的 A／B／C／E 樣式與程式。
+- 根目錄 index.html（GitHub 網站 #design-d 實際頁）與 design-d/index.html：title／og:title、D 大標、徽章改同正式站；徽章加 data-en「SINCE 2012 · SINGAPORE · TAIWAN」（正式站缺此屬性，英文頁會顯示中文徽章，GitHub 版保留英文）；EN 對照表的中文標題 key 由舊英文字串改為新中文標題（英文頁切回中文時反查標題）。design-d/style.css、script.js 改用正式站檔案，再套 github.io 相容（表單 mailto、trace 404 沿用頁面語系）；design-d 字型子集同正式站。根目錄字型子集原本已過期，若全量重產會超過 7000 長度警告，故只在原子集加入新字「局」。
+- 驗證：本機 Chromium 根目錄 #design-d（1440）、en/#design-d、design-d/（390）、design-d/en/（390）：title、大標、徽章正確，頁內中↔英切換三者皆跟著變，思源黑體含新字；表單在 github.io 走 mailto、無 API 呼叫；唯一 404 為預期 /cdn-cgi/trace。publish-design 產出與正式站逐行比對：僅差 github.io 相容段與徽章 data-en。assets check PASS。
