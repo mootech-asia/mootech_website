@@ -7,6 +7,6 @@
 - [側面](03-side.png)
 - [背面](04-back.png)
 
-[下載完整素材 ZIP（含高清四視圖）](../../../moo-bear.zip)。檔名維持原路徑；舊版保留於 Git 歷史。尺寸、透明通道與雜湊見 `checks.json`。
+[熊北設定板](../character-sheet.png) · [逐項製作規格](../../PRODUCTION_SCOPE.md)。檔名維持原路徑；舊版保留於 Git 歷史。尺寸、透明通道與雜湊見 `checks.json`。
 
 這是視覺參考四視圖，並非精確配準的 3D 建模正投影。
